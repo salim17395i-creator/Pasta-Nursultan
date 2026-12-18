@@ -78,10 +78,11 @@ public class Particles {
         List<double[]> toSpawn = new ArrayList<>();
         for (Entity e : mc.world.getEntities()) {
             if (e == mc.player || !(e instanceof LivingEntity)) continue;
-            if (e.isDead() && !killDone.contains(e.getUuid())) {
+            LivingEntity le = (LivingEntity) e;
+            if (le.isDead() && !killDone.contains(e.getUuid())) {
                 toSpawn.add(new double[]{e.getX(), e.getY(), e.getZ()});
                 killDone.add(e.getUuid());
-            } else if (!e.isDead()) {
+            } else if (!le.isDead()) {
                 present.add(e.getUuid());
             }
         }
@@ -101,7 +102,9 @@ public class Particles {
             }
         }
         for (Entity e : mc.world.getEntities()) {
-            if (e == mc.player || !(e instanceof LivingEntity) || e.isDead()) continue;
+            if (e == mc.player || !(e instanceof LivingEntity)) continue;
+            LivingEntity le = (LivingEntity) e;
+            if (le.isDead()) continue;
             seen.put(e.getUuid(), new double[]{e.getX(), e.getY(), e.getZ()});
         }
         if (killDone.size() > 500) {
