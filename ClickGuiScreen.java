@@ -10,10 +10,17 @@ import org.lwjgl.glfw.GLFW;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BooleanSupplier;
-import java.util.function.FloatConsumer;
-import java.util.function.FloatSupplier;
 
 public class ClickGuiScreen extends Screen {
+
+    public interface FloatSupplier {
+        float getAsFloat();
+    }
+
+    public interface FloatConsumer {
+        void accept(float value);
+    }
+
     static final int HEADER_H = 14, BTN_H = 12, PAD = 2, SLIDER_H = 20;
     static final int BG = 0xE60D0D14, HEADER_BG = 0xF00A0A12, BLUE = 0xFF2D7DFF, ON = 0xFF2D6BFF, OFF = 0xFF181822, HOVER = 0xFF23233A;
     static final String[] PALETTE = {"Red", "Green", "Blue", "Yellow", "Pink", "Cyan", "White", "Orange"};
