@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "nursultan",
+  "version": "${version}",
+  "name": "Nursultan Legit",
+  "description": "Legit visual client: menu on Right Shift, hitboxes, target particles, HUD. No cheat mechanics.",
+  "authors": ["Nursultan"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.nursultan.NursultanClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "fabric-api": "*",
+    "java": ">=21"
+  }
+}
